@@ -1,6 +1,6 @@
 ---
 name: update-github-info
-description: Refresh Mona's GitHub Info page with practical, sourced updates from the GitHub Blog and Changelog.
+description: Refresh Mona's GitHub Info page with practical, sourced updates from GitHub sources.
 intent: Keep Mona's GitHub Info page accurate and practically useful by proposing concise, sourced updates for review.
 on:
   schedule: daily
@@ -17,6 +17,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
     - copilot
 safe-outputs:
   create-pull-request:
@@ -30,18 +31,20 @@ safe-outputs:
 # Update GitHub Info
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md`. Then
-use web-fetch to read both:
+use web-fetch to read each of these sources:
 
 - https://github.blog/latest/
 - https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
 
 Identify recent official updates that are useful to developers and not already
 covered by the page. Preserve its existing editorial direction and structure.
 Make only concise, practical, factual changes to `site/content/github-info.md`.
-For every new fact drawn from either source, include a direct link to the
-relevant Blog or Changelog entry. Do not invent details or copy article text.
+For every new fact drawn from a source, include a direct link to the relevant
+Blog, Changelog, or Awesome Copilot workflow entry. Do not invent details or
+copy source text.
 
-If either required file or source cannot be read, do not make speculative
+If any required file or source cannot be read, do not make speculative
 changes; report the task as incomplete. If there are no meaningful new updates,
 leave the page unchanged and call `noop` with a brief reason.
 
